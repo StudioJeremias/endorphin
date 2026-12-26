@@ -7,17 +7,6 @@ bg.onclick=()=>abre(!nav.classList.contains("ab"));$$(".nav__mobile a").forEach(
 const rola=()=>{const t=$(".topo").offsetHeight;nav.classList.toggle("on",scrollY>t*.7);$(".wa").classList.toggle("off",scrollY<t*.8)};addEventListener("scroll",rola,{passive:true});rola();
 // entradas
 const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2,rootMargin:"0px 0px -6% 0px"}),olha=r=>$$("[data-v],[data-p]",r).forEach(e=>io.observe(e));
-// seu dia: cada coisa entra na frase ligada pelo E da logo, e o treino fecha
-const EE=$("h1 .e").outerHTML,fr=$("[data-frase]"),itens=[];let quando="";
-const junta=l=>l.length>1?l.slice(0,-1).join(", ")+" e "+l.at(-1):l[0];
-const passo=(t,treino)=>{const s=document.createElement("span");s.innerHTML=EE+(treino?"<b></b>":"<em></em>");s.lastChild.textContent=t;return s};
-const texto=()=>{const t="treino"+(quando?" "+quando:"");$("b",fr).textContent=t;$("[data-leitura]").textContent=itens.length?`${junta(itens)}, e ${t}.`:`E ${t}.`;
-liga($("[data-envia]"),`Olá! Vi o site da Endorphin. ${itens.length?`Meu dia já tem ${junta(itens)}, e agora quero colocar o treino${quando?" "+quando:""}.`:`Quero colocar o treino no meu dia${quando?", "+quando:""}.`} Como funciona?`)};
-const primeiro=()=>$$(":scope>span",fr).forEach((s,i)=>$(".e",s).style.display=i||!itens.length?"":"none");
-const mexe=f=>{const a=new Map($$(":scope>span",fr).map(s=>[s,s.getBoundingClientRect()]));f();primeiro();if(calmo)return;$$(":scope>span",fr).forEach(s=>{const o=a.get(s);if(!o)return;const n=s.getBoundingClientRect();if(o.x!=n.x||o.y!=n.y)s.animate([{transform:`translate(${o.x-n.x}px,${o.y-n.y}px)`},{transform:"none"}],{duration:500,easing:"cubic-bezier(.2,.8,.2,1)"})})};
-fr.append(passo("treino",true));
-$$("[data-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.t,i=itens.indexOf(t),on=i<0;b.setAttribute("aria-pressed",on);mexe(()=>{if(on){itens.push(t);const s=passo(t);s.className="novo";s.dataset.i=t;fr.lastChild.before(s)}else{itens.splice(i,1);$(`[data-i="${t}"]`,fr).remove()}});texto()});
-$$("[data-q]").forEach(b=>b.onclick=()=>{quando=quando==b.dataset.q?"":b.dataset.q;$$("[data-q]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.q==quando));texto()});texto();
 // HORÁRIO DA SEMANA: ainda não conferido. Para ligar, preencher por dia (0 = domingo) com os períodos em horas, ex.:
 // const SEMANA={0:[],1:[[5,22]],2:[[5,22]],3:[[5,22]],4:[[5,22]],5:[[5,21]],6:[[8,12]]};
 const SEMANA=null;
@@ -34,3 +23,5 @@ if(m!=modo){modo=m;const c=$("[data-hor]");if(m!="nada"){c.className="hor__d";c.
 let est="Horário",s="Confirme pelo WhatsApp",on=false;if(h){const a=h.find(([a,z])=>t>=a&&t<z),b=h.find(([a])=>t<a);on=!!a;est=on?"Aberta agora":"Fechada agora";if(a)s=`Até as ${hh(a[1])} de hoje`;else if(b)s=`Abre hoje às ${hh(b[0])}`;else{s="Confirme a volta pelo WhatsApp";for(let i=1;i<9;i++){const d=soma(i),q=de(d);if(!q){if(d==VOLTA)s="Volta na segunda, 4 de janeiro";else if(d>"2027-01-03"&&d<VOLTA)continue;break}if(q.length){s=`Abre ${i==1?"amanhã":sem(d)==0||sem(d)==6?"no "+DS[sem(d)]:"na "+DS[sem(d)]} às ${hh(q[0][0])}`;break}}}}
 document.body.classList.toggle("aberta",on);document.body.classList.toggle("sabe",!!h);$("[data-est]").textContent=est;$("[data-status]").textContent=s;$$(".dias li").forEach(l=>l.classList.toggle("hoje",l.dataset.k==dia||l.dataset.k==""+sem(dia)))};
 hora();setInterval(hora,20000);olha(document);
+/* o que tem: os itens entram uma vez */
+;(()=>{const s=document.querySelector(".oq"),g=s&&s.querySelector(".oq__g");if(!g||!("IntersectionObserver" in window))return;s.classList.add("esp");const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();s.classList.remove("esp")}},{threshold:.12});o.observe(g)})();
